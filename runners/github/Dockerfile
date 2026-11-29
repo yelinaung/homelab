@@ -1,4 +1,4 @@
-FROM myoung34/github-runner:ubuntu-jammy@sha256:8161017f14929f09b4424815cea756dfe0c3990a0c4041f5c40db0d6a73ac14c
+FROM myoung34/github-runner:ubuntu-jammy@sha256:576438f51e7ad67e2a99896efbc9c7db5db3599385c13b4a4e00cbc829f474c1
 
 # Install uv, nodejs, terraform, tflint, and other essentials
 ARG TERRAFORM_VERSION=1.16.6
