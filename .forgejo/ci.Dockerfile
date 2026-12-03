@@ -5,7 +5,7 @@ FROM python:3.14-slim-bookworm@sha256:48b13b003dda20b16f9442b8475aa05fe21bf6579a
 ARG GO_VERSION=1.27.4
 ARG NODE_VERSION=26
 ARG TERRAFORM_VERSION=1.16.6
-ARG TFLINT_VERSION=0.64.0
+ARG TFLINT_VERSION=0.66.0
 ARG GITLEAKS_VERSION=8.30.1
 
 # Use pipefail so piped RUN commands fail on upstream command errors.

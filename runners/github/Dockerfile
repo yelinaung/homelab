@@ -2,7 +2,7 @@ FROM myoung34/github-runner:ubuntu-jammy@sha256:576438f51e7ad67e2a99896efbc9c7db
 
 # Install uv, nodejs, terraform, tflint, and other essentials
 ARG TERRAFORM_VERSION=1.16.6
-ARG TFLINT_VERSION=0.64.0
+ARG TFLINT_VERSION=0.66.0
 ARG GITLEAKS_VERSION=8.30.1
 
 # Ensure pipelines fail if any command in the chain fails.
