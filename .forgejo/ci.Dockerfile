@@ -1,5 +1,5 @@
 # Multi-stage build for CI tooling
-FROM python:3.14-slim-bookworm@sha256:48b13b003dda20b16f9442b8475aa05fe21bf6579a8c881db92ffb4d8fd20f83 AS base
+FROM python:3.14-slim-bookworm@sha256:e60ad028afdcdd14772a3d46decf0eaf616720f9102aeb4397a2045ff6718c3d AS base
 
 # Set build-time variables for versions
 ARG GO_VERSION=1.27.4
