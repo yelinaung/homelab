@@ -72,15 +72,12 @@ all:
           ansible_host: 192.168.1.110
           ansible_user: ubuntu
         wazuh:
-          ansible_host: 192.168.1.81
           ansible_user: ubuntu
         semaphore:
-          ansible_host: 192.168.1.79
           ansible_user: ubuntu
           compose_dirs:
             - "/home/ubuntu/semaphore"
         mingu:
-          ansible_host: 192.168.1.143
           ansible_user: ubuntu
         # yla-jp-1:
         #   ansible_user: ubuntu

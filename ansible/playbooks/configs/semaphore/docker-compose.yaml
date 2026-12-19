@@ -9,6 +9,10 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
+    # Docker can capture only the LAN domain if it starts before Tailscale.
+    dns_search:
+      - bengal-python.ts.net
+      - localdomain
     # Docker sets ndots:0, so musl never tries the search domains and short
     # inventory names (grafana, immich) fail to resolve.
     dns_opt:
