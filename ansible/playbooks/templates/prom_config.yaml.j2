@@ -35,6 +35,17 @@ scrape_configs:
     static_configs:
       - targets: ['unpoller:9130']
 
+  - job_name: 'homeassistant'
+    metrics_path: /api/prometheus
+    scheme: https
+    scrape_interval: 60s
+    authorization:
+      credentials_file: /etc/victoria-metrics/hass_token
+    static_configs:
+      - targets: ['homeassistant.bengal-python.ts.net']
+        labels:
+          instance: 'homeassistant'
+
   - job_name: 'pve-exporter'
     metrics_path: /pve
     static_configs:

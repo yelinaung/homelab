@@ -43,6 +43,23 @@
         group: root
         mode: "0755"
 
+    - name: Ensure VictoriaMetrics group exists for secret file ownership
+      ansible.builtin.group:
+        name: "{{ victoriametrics_system_group }}"
+        system: true
+
+    - name: Deploy Home Assistant scrape token
+      vars:
+        _hass_token: "{{ lookup('ansible.builtin.env', 'HASS_PROMETHEUS_TOKEN') }}"
+      ansible.builtin.copy:
+        content: "{{ _hass_token }}"
+        dest: /etc/victoria-metrics/hass_token
+        owner: root
+        group: "{{ victoriametrics_system_group }}"
+        mode: "0640"
+      when: _hass_token | length > 0
+      no_log: true
+
     - name: Deploy VictoriaMetrics scrape configuration
       ansible.builtin.template:
         src: templates/prom_config.yaml.j2
