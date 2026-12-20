@@ -1,41 +1,36 @@
 ---
 - name: Install vector.dev on the given servers
-  hosts: '{{ vm_hosts | default("all")}}'
+  hosts: '{{ vm_hosts | default("all") }}'
   become: true
   gather_facts: true
   tasks:
-    - name: Install prerequisites packages
-      ansible.builtin.apt:
-        name:
-          - apt-transport-https
-          - curl
-          - gnupg
-          - python3-debian
-          - xclip
-        state: present
-        update_cache: true
-    - name: Download Vector GPG key
+    - name: Install Vector package signing key
+      tags: vector_repo
       ansible.builtin.get_url:
-        url: https://keys.datadoghq.com/DATADOG_APT_KEY_CURRENT.public
-        dest: /tmp/datadog-apt-key.public
+        url: https://install.datadoghq.com/vector/keys/vector-packages.asc
+        checksum: sha256:7d48a7cf9516a530f482194e08afca5e18f91a928c922c99e8f92f9abb699168
+        dest: /usr/share/keyrings/vector-packages.asc
         mode: "0644"
-    - name: Install Vector GPG key
-      ansible.builtin.command:
-        cmd: gpg --dearmor -o /usr/share/keyrings/datadog-archive-keyring.gpg /tmp/datadog-apt-key.public
-        creates: /usr/share/keyrings/datadog-archive-keyring.gpg
     - name: Remove legacy Vector apt repository
+      tags: vector_repo
       ansible.builtin.file:
-        path: /etc/apt/sources.list.d/apt_vector_dev.list
+        path: /etc/apt/sources.list.d/{{ item }}
         state: absent
+      loop:
+        - apt_vector_dev.list
+        - vector.list
+    # Write deb822 directly so repairing APT never requires installing python3-debian first.
     - name: Add Vector apt repository
-      ansible.builtin.deb822_repository:
-        name: vector
-        types: deb
-        uris: https://apt.vector.dev
-        suites: stable
-        components: vector-0
-        signed_by: /usr/share/keyrings/datadog-archive-keyring.gpg
-        state: present
+      tags: vector_repo
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/vector.sources
+        mode: "0644"
+        content: |
+          Types: deb
+          URIs: https://apt.vector.dev
+          Suites: stable
+          Components: vector-0
+          Signed-By: /usr/share/keyrings/vector-packages.asc
     - name: Install Vector
       ansible.builtin.apt:
         name: vector
