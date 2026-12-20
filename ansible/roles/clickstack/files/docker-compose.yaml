@@ -1,7 +1,7 @@
 services:
   clickstack:
     image: >-
-      clickhouse/clickstack-all-in-one:2.20.0@sha256:1376afe541ea77b56186fedeaa8e1eb5832ec32fd3ec5eb8093a81018f745f0c
+      clickhouse/clickstack-all-in-one:2.38.0@sha256:7b3bd9eec4e61aded56f705af7ddb2e8e49c54098d21aaaa7de6fde4d7c1f267
     container_name: clickstack
     restart: unless-stopped
     # HYPERDX_API_KEY is supplied via .env when set; when absent, the image
