@@ -42,6 +42,8 @@ monitoring_node_exporter_targets:
     instance: "ucg-fiber"
   - address: "clickstack:9100"
     instance: "clickstack"
+  - address: "mingu:9100"
+    instance: "mingu"
 
 monitoring_cadvisor_targets:
   - address: "100.85.250.52:8080"
