@@ -4,6 +4,23 @@ services:
       clickhouse/clickstack-all-in-one:2.38.0@sha256:7b3bd9eec4e61aded56f705af7ddb2e8e49c54098d21aaaa7de6fde4d7c1f267
     container_name: clickstack
     restart: unless-stopped
+    # Reap orphaned collectors without triggering the image's wait -n.
+    init: true
+    # Keep the image's auth and environment setup. Wrap only its collector
+    # launch, and fail visibly if an image upgrade changes that hook.
+    entrypoint:
+      - sh
+      - -ec
+      - |
+        sed -i 's|^/otel-entrypoint.sh |bash /collector.sh |' /etc/local/entry.base.sh
+        grep -q '^bash /collector.sh /usr/local/bin/opampsupervisor ' /etc/local/entry.base.sh
+        exec sh /etc/local/entry.sh
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/api/health && bash /collector.sh check"]
+      interval: 15s
+      timeout: 8s
+      start_period: 2m
+      retries: 3
     # HYPERDX_API_KEY is supplied via .env when set; when absent, the image
     # auto-generates an ingestion key on first boot (persisted in the
     # clickstack-mongodb volume), retrievable from the HyperDX UI.
@@ -18,6 +35,7 @@ services:
       - "${CLICKSTACK_BIND_HOST:-127.0.0.1}:4317:4317"
       - "${CLICKSTACK_BIND_HOST:-127.0.0.1}:4318:4318"
     volumes:
+      - ./collector.sh:/collector.sh:ro
       - clickstack-clickhouse:/var/lib/clickhouse
       - clickstack-mongodb:/data/db
       - clickstack-mongodb-config:/data/configdb

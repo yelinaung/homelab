@@ -16,13 +16,17 @@
     group: "{{ ansible_user }}"
     mode: "0755"
 
-- name: Sync ClickStack docker-compose file
+- name: Sync ClickStack Compose file and collector watchdog
   ansible.builtin.copy:
-    src: docker-compose.yaml
-    dest: "{{ clickstack_dir }}/docker-compose.yaml"
+    src: "{{ item }}"
+    dest: "{{ clickstack_dir }}/{{ item }}"
     owner: "{{ ansible_user }}"
     group: "{{ ansible_user }}"
     mode: "0644"
+  loop:
+    - docker-compose.yaml
+    - collector.sh
+  register: clickstack_files
 
 - name: Render ClickStack environment file
   ansible.builtin.template:
@@ -36,5 +40,7 @@
   community.docker.docker_compose_v2:
     project_src: "{{ clickstack_dir }}"
     state: present
+    # Compose cannot detect changes to the bind-mounted watchdog script.
+    recreate: "{{ 'always' if clickstack_files.changed else 'auto' }}"
     pull: "{{ clickstack_pull }}"
     remove_orphans: "{{ clickstack_remove_orphans }}"
