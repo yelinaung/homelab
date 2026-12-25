@@ -5,7 +5,7 @@ ARG TFLINT_VERSION=0.66.0
 ARG MISE_VERSION=2026.12.6
 # Must match the pinned versions in mise.toml.
 ARG SOPS_VERSION=3.13.3
-ARG AGE_VERSION=1.3.2
+ARG AGE_VERSION=1.4.0
 ARG YQ_VERSION=4.54.3
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
