@@ -1,7 +1,7 @@
 FROM myoung34/github-runner:ubuntu-jammy@sha256:4d9f914968bd984752ea59c6f3ecf70a045f74d5f256bfb892e8a832d03db49c
 
 # Install uv, nodejs, terraform, tflint, and other essentials
-ARG TERRAFORM_VERSION=1.16.6
+ARG TERRAFORM_VERSION=1.17.3
 ARG TFLINT_VERSION=0.66.0
 ARG GITLEAKS_VERSION=8.30.1
 
