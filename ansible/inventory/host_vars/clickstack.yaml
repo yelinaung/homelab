@@ -11,3 +11,17 @@ clickstack_frontend_url: "https://clickstack.bengal-python.ts.net"
 # rejects since no client certificate is actually presented. Tailscale
 # already encrypts this hop, so plain HTTP here is fine.
 clickstack_clickhouse_bind_host: "100.109.123.125"
+
+# Caddy (install_caddy.yaml) serves the HyperDX UI on 443 and the OTLP/HTTP
+# collector on 4318 with the Tailscale certificate for the MagicDNS name. The
+# container already holds 4318 on loopback, so that site binds only the
+# host's Tailscale address.
+caddy_caddyfile: |
+  clickstack.bengal-python.ts.net {
+    reverse_proxy localhost:8081
+  }
+
+  clickstack.bengal-python.ts.net:4318 {
+    bind 100.109.123.125
+    reverse_proxy localhost:4318
+  }
