@@ -109,11 +109,34 @@
       when: caddy_tailscaled_defaults.stat.exists
       notify: Restart tailscaled
 
+    - name: Create Caddy systemd override directory
+      ansible.builtin.file:
+        path: /etc/systemd/system/caddy.service.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    # At boot, Caddy can start before tailscaled has configured the Tailscale
+    # address it binds to. Ordering after tailscaled.service isn't enough: the
+    # unit reports started before the address exists. Retry instead.
+    - name: Restart Caddy on failure
+      ansible.builtin.copy:
+        content: |
+          [Service]
+          Restart=on-failure
+          RestartSec=5s
+        dest: /etc/systemd/system/caddy.service.d/restart.conf
+        owner: root
+        group: root
+        mode: "0644"
+
     - name: Start and enable Caddy service
       ansible.builtin.systemd:
         name: caddy
         state: started
         enabled: true
+        daemon_reload: true
 
   handlers:
     # Listed first so tailscaled is permitting the caddy user before Caddy
