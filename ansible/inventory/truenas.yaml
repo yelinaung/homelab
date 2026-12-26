@@ -1,0 +1,14 @@
+---
+# Keep appliances out of linux_hosts and its OS upgrade jobs.
+all:
+  children:
+    truenas:
+      hosts:
+        nas:
+          ansible_host: 192.168.1.240
+          ansible_user: truenas_admin
+          ansible_python_interpreter: /usr/bin/python3
+          ansible_ssh_common_args: >-
+            -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile={{ inventory_dir }}/truenas_known_hosts
+          truenas_dns_name: truenas.bengal-python.ts.net

@@ -1,0 +1,23 @@
+---
+# Semaphore: run daily with inventory/truenas.yaml and the HomeLab SSH settings.
+# --check never issues a certificate. -e force_renew=true bypasses the 30-day gate.
+- name: Renew TrueNAS web UI certificate
+  hosts: truenas
+  gather_facts: false
+  tasks:
+    - name: Check expiry and rotate the Tailscale certificate on the NAS
+      ansible.builtin.command:
+        argv:
+          - /usr/bin/python3
+          - '-'
+          - '{{ truenas_dns_name }}'
+          - "{{ ansible_check_mode | ternary('check', 'apply') }}"
+          - "{{ force_renew | default(false) | bool | ternary('force', 'auto') }}"
+        stdin: "{{ lookup('ansible.builtin.file', 'renew_truenas_cert.py') }}"
+      check_mode: false  # The script implements a read-only check mode.
+      register: renewal
+      changed_when: renewal.stdout.startswith('Renewed') or renewal.stdout.startswith('Would renew')
+
+    - name: Report certificate status
+      ansible.builtin.debug:
+        msg: '{{ renewal.stdout }}'
