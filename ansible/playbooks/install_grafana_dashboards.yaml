@@ -9,6 +9,8 @@
     grafana_dashboards:
       - directory: home-assistant
         file: living-room-climate.json
+      - directory: home-assistant
+        file: home-power.json
       - directory: proxmox
         file: proxmox-grafana-dashboard.json
   tasks:

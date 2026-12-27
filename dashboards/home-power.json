@@ -1,0 +1,477 @@
+{
+   "description": "Power use from the smart sockets in Home Assistant",
+   "editable": true,
+   "panels": [
+      {
+         "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+         },
+         "description": "Latest reading per socket. Energy is what each socket used over the selected time range.",
+         "fieldConfig": {
+            "overrides": [
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Power"
+                  },
+                  "properties": [
+                     {
+                        "id": "unit",
+                        "value": "watt"
+                     }
+                  ]
+               },
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Current"
+                  },
+                  "properties": [
+                     {
+                        "id": "unit",
+                        "value": "amp"
+                     }
+                  ]
+               },
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Voltage"
+                  },
+                  "properties": [
+                     {
+                        "id": "unit",
+                        "value": "volt"
+                     }
+                  ]
+               },
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Energy (range)"
+                  },
+                  "properties": [
+                     {
+                        "id": "unit",
+                        "value": "kwatth"
+                     }
+                  ]
+               },
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Status"
+                  },
+                  "properties": [
+                     {
+                        "id": "custom.cellOptions",
+                        "value": {
+                           "type": "color-text"
+                        }
+                     },
+                     {
+                        "id": "mappings",
+                        "value": [
+                           {
+                              "options": {
+                                 "0": {
+                                    "color": "red",
+                                    "index": 1,
+                                    "text": "Offline"
+                                 },
+                                 "1": {
+                                    "color": "green",
+                                    "index": 0,
+                                    "text": "Online"
+                                 }
+                              },
+                              "type": "value"
+                           }
+                        ]
+                     }
+                  ]
+               }
+            ]
+         },
+         "gridPos": {
+            "h": 5,
+            "w": 24,
+            "x": 0,
+            "y": 0
+         },
+         "id": 1,
+         "options": {
+            "sortBy": [
+               {
+                  "desc": false,
+                  "displayName": "Socket"
+               }
+            ]
+         },
+         "pluginVersion": "v13.0.0",
+         "targets": [
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(hass_sensor_power_w{entity=~\"sensor\\\\..*power_?socket_power\"}, \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "format": "table",
+               "instant": true,
+               "refId": "A"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(hass_sensor_current_a{entity=~\"sensor\\\\..*power_?socket_current\"}, \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "format": "table",
+               "instant": true,
+               "refId": "B"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(hass_sensor_voltage_v{entity=~\"sensor\\\\..*power_?socket_voltage\"}, \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "format": "table",
+               "instant": true,
+               "refId": "C"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(increase(hass_sensor_energy_kwh{entity=~\"sensor\\\\..*power_?socket_summation_delivered\"}[$__range]), \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "format": "table",
+               "instant": true,
+               "refId": "D"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "min by (socket) (label_replace(hass_entity_available{entity=~\"sensor\\\\..*power_?socket_power\"}, \"socket\", \"$1\", \"friendly_name\", \"(.*) Power\"))",
+               "format": "table",
+               "instant": true,
+               "refId": "E"
+            }
+         ],
+         "title": "Sockets",
+         "transformations": [
+            {
+               "id": "merge",
+               "options": { }
+            },
+            {
+               "id": "organize",
+               "options": {
+                  "excludeByName": {
+                     "Time": true
+                  },
+                  "indexByName": {
+                     "Value #A": 1,
+                     "Value #B": 2,
+                     "Value #C": 3,
+                     "Value #D": 4,
+                     "Value #E": 5,
+                     "socket": 0
+                  },
+                  "renameByName": {
+                     "Value #A": "Power",
+                     "Value #B": "Current",
+                     "Value #C": "Voltage",
+                     "Value #D": "Energy (range)",
+                     "Value #E": "Status",
+                     "socket": "Socket"
+                  }
+               }
+            }
+         ],
+         "type": "table"
+      },
+      {
+         "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+         },
+         "fieldConfig": {
+            "defaults": {
+               "color": {
+                  "mode": "palette-classic"
+               },
+               "custom": {
+                  "lineWidth": 2,
+                  "showPoints": "never",
+                  "spanNulls": 300000
+               },
+               "unit": "watt"
+            },
+            "overrides": [
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Total"
+                  },
+                  "properties": [
+                     {
+                        "id": "color",
+                        "value": {
+                           "fixedColor": "text",
+                           "mode": "fixed"
+                        }
+                     },
+                     {
+                        "id": "custom.lineStyle",
+                        "value": {
+                           "dash": [
+                              10,
+                              10
+                           ],
+                           "fill": "dash"
+                        }
+                     },
+                     {
+                        "id": "custom.lineWidth",
+                        "value": 1
+                     }
+                  ]
+               }
+            ]
+         },
+         "gridPos": {
+            "h": 9,
+            "w": 24,
+            "x": 0,
+            "y": 5
+         },
+         "id": 2,
+         "options": {
+            "legend": {
+               "calcs": [
+                  "lastNotNull",
+                  "min",
+                  "mean",
+                  "max"
+               ],
+               "displayMode": "table",
+               "placement": "bottom"
+            },
+            "tooltip": {
+               "mode": "multi"
+            }
+         },
+         "pluginVersion": "v13.0.0",
+         "targets": [
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(median_over_time(hass_sensor_power_w{entity=~\"sensor\\\\..*power_?socket_power\"}[3m]), \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "legendFormat": "{{socket}}",
+               "refId": "A"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "sum(median_over_time(hass_sensor_power_w{entity=~\"sensor\\\\..*power_?socket_power\"}[3m]))",
+               "legendFormat": "Total",
+               "refId": "B"
+            }
+         ],
+         "title": "Power",
+         "type": "timeseries"
+      },
+      {
+         "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+         },
+         "fieldConfig": {
+            "defaults": {
+               "color": {
+                  "mode": "palette-classic"
+               },
+               "custom": {
+                  "drawStyle": "bars",
+                  "fillOpacity": 80,
+                  "lineWidth": 2,
+                  "showPoints": "never",
+                  "spanNulls": 300000,
+                  "stacking": {
+                     "mode": "normal"
+                  }
+               },
+               "unit": "kwatth"
+            }
+         },
+         "gridPos": {
+            "h": 8,
+            "w": 24,
+            "x": 0,
+            "y": 14
+         },
+         "id": 3,
+         "options": {
+            "legend": {
+               "calcs": [
+                  "sum"
+               ],
+               "displayMode": "table",
+               "placement": "bottom"
+            },
+            "tooltip": {
+               "mode": "multi"
+            }
+         },
+         "pluginVersion": "v13.0.0",
+         "targets": [
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(increase(hass_sensor_energy_kwh{entity=~\"sensor\\\\..*power_?socket_summation_delivered\"}[1h]), \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "interval": "1h",
+               "legendFormat": "{{socket}}",
+               "refId": "A"
+            }
+         ],
+         "title": "Energy per hour",
+         "type": "timeseries"
+      },
+      {
+         "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+         },
+         "fieldConfig": {
+            "defaults": {
+               "color": {
+                  "mode": "palette-classic"
+               },
+               "custom": {
+                  "lineWidth": 2,
+                  "showPoints": "never",
+                  "spanNulls": 300000
+               },
+               "unit": "volt"
+            }
+         },
+         "gridPos": {
+            "h": 7,
+            "w": 12,
+            "x": 0,
+            "y": 22
+         },
+         "id": 4,
+         "options": {
+            "legend": {
+               "displayMode": "list",
+               "placement": "bottom"
+            },
+            "tooltip": {
+               "mode": "multi"
+            }
+         },
+         "pluginVersion": "v13.0.0",
+         "targets": [
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(hass_sensor_voltage_v{entity=~\"sensor\\\\..*power_?socket_voltage\"}, \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "legendFormat": "{{socket}}",
+               "refId": "A"
+            }
+         ],
+         "title": "Voltage",
+         "type": "timeseries"
+      },
+      {
+         "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+         },
+         "fieldConfig": {
+            "defaults": {
+               "color": {
+                  "mode": "palette-classic"
+               },
+               "custom": {
+                  "lineWidth": 2,
+                  "showPoints": "never",
+                  "spanNulls": 300000
+               },
+               "unit": "amp"
+            }
+         },
+         "gridPos": {
+            "h": 7,
+            "w": 12,
+            "x": 12,
+            "y": 22
+         },
+         "id": 5,
+         "options": {
+            "legend": {
+               "displayMode": "list",
+               "placement": "bottom"
+            },
+            "tooltip": {
+               "mode": "multi"
+            }
+         },
+         "pluginVersion": "v13.0.0",
+         "targets": [
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (socket) (label_replace(median_over_time(hass_sensor_current_a{entity=~\"sensor\\\\..*power_?socket_current\"}[3m]), \"socket\", \"$1\", \"friendly_name\", \"(.*) (Power|Current|Voltage|Summation delivered)\"))",
+               "legendFormat": "{{socket}}",
+               "refId": "A"
+            }
+         ],
+         "title": "Current",
+         "type": "timeseries"
+      }
+   ],
+   "refresh": "1m",
+   "schemaVersion": 39,
+   "tags": [
+      "home-assistant"
+   ],
+   "templating": {
+      "list": [
+         {
+            "current": {
+               "selected": false,
+               "text": "Prometheus",
+               "value": "f0f11e5b-d22e-4084-9616-278a6a4fa564"
+            },
+            "label": "Datasource",
+            "name": "datasource",
+            "query": "prometheus",
+            "type": "datasource"
+         }
+      ]
+   },
+   "time": {
+      "from": "now-24h",
+      "to": "now"
+   },
+   "timezone": "browser",
+   "title": "Home Power",
+   "uid": "home-power"
+}
