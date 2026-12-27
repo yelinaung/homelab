@@ -1,5 +1,5 @@
 {
-   "description": "Living Rm Temp Sensor (SONOFF SNZB-02DR2) via Home Assistant",
+   "description": "Temperature and humidity from every SONOFF SNZB-02DR2 sensor, via Home Assistant",
    "editable": true,
    "panels": [
       {
@@ -7,52 +7,259 @@
             "type": "prometheus",
             "uid": "${datasource}"
          },
+         "description": "Latest reading per room. An offline sensor keeps its last value from the past week.",
          "fieldConfig": {
-            "defaults": {
-               "color": {
-                  "mode": "thresholds"
-               },
-               "decimals": 1,
-               "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
+            "overrides": [
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Temperature"
+                  },
+                  "properties": [
                      {
-                        "color": "blue",
-                        "value": null
+                        "id": "color",
+                        "value": {
+                           "mode": "thresholds"
+                        }
                      },
                      {
-                        "color": "green",
-                        "value": 22
+                        "id": "custom.cellOptions",
+                        "value": {
+                           "type": "color-text"
+                        }
                      },
                      {
-                        "color": "orange",
-                        "value": 28
+                        "id": "decimals",
+                        "value": 1
                      },
                      {
-                        "color": "red",
-                        "value": 31
+                        "id": "thresholds",
+                        "value": {
+                           "mode": "absolute",
+                           "steps": [
+                              {
+                                 "color": "blue",
+                                 "value": null
+                              },
+                              {
+                                 "color": "green",
+                                 "value": 22
+                              },
+                              {
+                                 "color": "orange",
+                                 "value": 28
+                              },
+                              {
+                                 "color": "red",
+                                 "value": 31
+                              }
+                           ]
+                        }
+                     },
+                     {
+                        "id": "unit",
+                        "value": "celsius"
                      }
                   ]
                },
-               "unit": "celsius"
-            }
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Humidity"
+                  },
+                  "properties": [
+                     {
+                        "id": "color",
+                        "value": {
+                           "mode": "thresholds"
+                        }
+                     },
+                     {
+                        "id": "custom.cellOptions",
+                        "value": {
+                           "type": "color-text"
+                        }
+                     },
+                     {
+                        "id": "decimals",
+                        "value": 1
+                     },
+                     {
+                        "id": "thresholds",
+                        "value": {
+                           "mode": "absolute",
+                           "steps": [
+                              {
+                                 "color": "orange",
+                                 "value": null
+                              },
+                              {
+                                 "color": "green",
+                                 "value": 40
+                              },
+                              {
+                                 "color": "orange",
+                                 "value": 60
+                              },
+                              {
+                                 "color": "red",
+                                 "value": 70
+                              }
+                           ]
+                        }
+                     },
+                     {
+                        "id": "unit",
+                        "value": "humidity"
+                     }
+                  ]
+               },
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Battery"
+                  },
+                  "properties": [
+                     {
+                        "id": "color",
+                        "value": {
+                           "mode": "thresholds"
+                        }
+                     },
+                     {
+                        "id": "custom.cellOptions",
+                        "value": {
+                           "type": "color-text"
+                        }
+                     },
+                     {
+                        "id": "decimals",
+                        "value": 0
+                     },
+                     {
+                        "id": "thresholds",
+                        "value": {
+                           "mode": "absolute",
+                           "steps": [
+                              {
+                                 "color": "red",
+                                 "value": null
+                              },
+                              {
+                                 "color": "orange",
+                                 "value": 20
+                              },
+                              {
+                                 "color": "green",
+                                 "value": 40
+                              }
+                           ]
+                        }
+                     },
+                     {
+                        "id": "unit",
+                        "value": "percent"
+                     }
+                  ]
+               },
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Last reading"
+                  },
+                  "properties": [
+                     {
+                        "id": "color",
+                        "value": {
+                           "mode": "thresholds"
+                        }
+                     },
+                     {
+                        "id": "custom.cellOptions",
+                        "value": {
+                           "type": "color-text"
+                        }
+                     },
+                     {
+                        "id": "decimals",
+                        "value": 0
+                     },
+                     {
+                        "id": "thresholds",
+                        "value": {
+                           "mode": "absolute",
+                           "steps": [
+                              {
+                                 "color": "green",
+                                 "value": null
+                              },
+                              {
+                                 "color": "orange",
+                                 "value": 1800
+                              },
+                              {
+                                 "color": "red",
+                                 "value": 3600
+                              }
+                           ]
+                        }
+                     },
+                     {
+                        "id": "unit",
+                        "value": "s"
+                     }
+                  ]
+               },
+               {
+                  "matcher": {
+                     "id": "byName",
+                     "options": "Status"
+                  },
+                  "properties": [
+                     {
+                        "id": "custom.cellOptions",
+                        "value": {
+                           "type": "color-text"
+                        }
+                     },
+                     {
+                        "id": "mappings",
+                        "value": [
+                           {
+                              "options": {
+                                 "0": {
+                                    "color": "red",
+                                    "index": 1,
+                                    "text": "Offline"
+                                 },
+                                 "1": {
+                                    "color": "green",
+                                    "index": 0,
+                                    "text": "Online"
+                                 }
+                              },
+                              "type": "value"
+                           }
+                        ]
+                     }
+                  ]
+               }
+            ]
          },
          "gridPos": {
             "h": 5,
-            "w": 6,
+            "w": 24,
             "x": 0,
             "y": 0
          },
          "id": 1,
          "options": {
-            "colorMode": "value",
-            "graphMode": "none",
-            "reduceOptions": {
-               "calcs": [
-                  "lastNotNull"
-               ]
-            },
-            "textMode": "value"
+            "sortBy": [
+               {
+                  "desc": false,
+                  "displayName": "Room"
+               }
+            ]
          },
          "pluginVersion": "v13.0.0",
          "targets": [
@@ -61,13 +268,84 @@
                   "type": "prometheus",
                   "uid": "${datasource}"
                },
-               "expr": "hass_sensor_temperature_celsius{entity=\"sensor.living_room_living_rm_temp_sensor_sonoff_snzb_02dr2_temperature\"}",
+               "expr": "max by (area_name) (last_over_time(hass_sensor_temperature_celsius{entity=~\".*_sonoff_snzb_02dr2_temperature\"}[7d]) * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "format": "table",
                "instant": true,
                "refId": "A"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (area_name) (last_over_time(hass_sensor_humidity_percent{entity=~\".*_sonoff_snzb_02dr2_humidity\"}[7d]) * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "format": "table",
+               "instant": true,
+               "refId": "B"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "max by (area_name) (last_over_time(hass_sensor_battery_percent{entity=~\".*_sonoff_snzb_02dr2_battery\"}[7d]) * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "format": "table",
+               "instant": true,
+               "refId": "C"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "time() - max by (area_name) (hass_last_updated_time_seconds{entity=~\".*_sonoff_snzb_02dr2_(temperature|humidity)\"} * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "format": "table",
+               "instant": true,
+               "refId": "D"
+            },
+            {
+               "datasource": {
+                  "type": "prometheus",
+                  "uid": "${datasource}"
+               },
+               "expr": "min by (area_name) (hass_entity_available{entity=~\".*_sonoff_snzb_02dr2_temperature\"} * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "format": "table",
+               "instant": true,
+               "refId": "E"
             }
          ],
-         "title": "Temperature",
-         "type": "stat"
+         "title": "Rooms",
+         "transformations": [
+            {
+               "id": "merge",
+               "options": { }
+            },
+            {
+               "id": "organize",
+               "options": {
+                  "excludeByName": {
+                     "Time": true
+                  },
+                  "indexByName": {
+                     "Value #A": 1,
+                     "Value #B": 2,
+                     "Value #C": 3,
+                     "Value #D": 4,
+                     "Value #E": 5,
+                     "area_name": 0
+                  },
+                  "renameByName": {
+                     "Value #A": "Temperature",
+                     "Value #B": "Humidity",
+                     "Value #C": "Battery",
+                     "Value #D": "Last reading",
+                     "Value #E": "Status",
+                     "area_name": "Room"
+                  }
+               }
+            }
+         ],
+         "type": "table"
       },
       {
          "datasource": {
@@ -77,208 +355,10 @@
          "fieldConfig": {
             "defaults": {
                "color": {
-                  "mode": "thresholds"
-               },
-               "decimals": 1,
-               "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                     {
-                        "color": "orange",
-                        "value": null
-                     },
-                     {
-                        "color": "green",
-                        "value": 40
-                     },
-                     {
-                        "color": "orange",
-                        "value": 60
-                     },
-                     {
-                        "color": "red",
-                        "value": 70
-                     }
-                  ]
-               },
-               "unit": "humidity"
-            }
-         },
-         "gridPos": {
-            "h": 5,
-            "w": 6,
-            "x": 6,
-            "y": 0
-         },
-         "id": 2,
-         "options": {
-            "colorMode": "value",
-            "graphMode": "none",
-            "reduceOptions": {
-               "calcs": [
-                  "lastNotNull"
-               ]
-            },
-            "textMode": "value"
-         },
-         "pluginVersion": "v13.0.0",
-         "targets": [
-            {
-               "datasource": {
-                  "type": "prometheus",
-                  "uid": "${datasource}"
-               },
-               "expr": "hass_sensor_humidity_percent{entity=\"sensor.living_room_living_rm_temp_sensor_sonoff_snzb_02dr2_humidity\"}",
-               "instant": true,
-               "refId": "A"
-            }
-         ],
-         "title": "Humidity",
-         "type": "stat"
-      },
-      {
-         "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-         },
-         "fieldConfig": {
-            "defaults": {
-               "color": {
-                  "mode": "thresholds"
-               },
-               "decimals": 0,
-               "max": 100,
-               "min": 0,
-               "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                     {
-                        "color": "red",
-                        "value": null
-                     },
-                     {
-                        "color": "orange",
-                        "value": 20
-                     },
-                     {
-                        "color": "green",
-                        "value": 40
-                     }
-                  ]
-               },
-               "unit": "percent"
-            }
-         },
-         "gridPos": {
-            "h": 5,
-            "w": 6,
-            "x": 12,
-            "y": 0
-         },
-         "id": 3,
-         "options": {
-            "colorMode": "value",
-            "graphMode": "none",
-            "reduceOptions": {
-               "calcs": [
-                  "lastNotNull"
-               ]
-            },
-            "textMode": "value"
-         },
-         "pluginVersion": "v13.0.0",
-         "targets": [
-            {
-               "datasource": {
-                  "type": "prometheus",
-                  "uid": "${datasource}"
-               },
-               "expr": "hass_sensor_battery_percent{entity=\"sensor.living_room_living_rm_temp_sensor_sonoff_snzb_02dr2_battery\"}",
-               "instant": true,
-               "refId": "A"
-            }
-         ],
-         "title": "Battery",
-         "type": "stat"
-      },
-      {
-         "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-         },
-         "description": "Time since Home Assistant last received a temperature update from the sensor",
-         "fieldConfig": {
-            "defaults": {
-               "color": {
-                  "mode": "thresholds"
-               },
-               "decimals": 0,
-               "thresholds": {
-                  "mode": "absolute",
-                  "steps": [
-                     {
-                        "color": "green",
-                        "value": null
-                     },
-                     {
-                        "color": "orange",
-                        "value": 1800
-                     },
-                     {
-                        "color": "red",
-                        "value": 3600
-                     }
-                  ]
-               },
-               "unit": "s"
-            }
-         },
-         "gridPos": {
-            "h": 5,
-            "w": 6,
-            "x": 18,
-            "y": 0
-         },
-         "id": 4,
-         "options": {
-            "colorMode": "value",
-            "graphMode": "none",
-            "reduceOptions": {
-               "calcs": [
-                  "lastNotNull"
-               ]
-            },
-            "textMode": "value"
-         },
-         "pluginVersion": "v13.0.0",
-         "targets": [
-            {
-               "datasource": {
-                  "type": "prometheus",
-                  "uid": "${datasource}"
-               },
-               "expr": "time() - hass_last_updated_time_seconds{entity=\"sensor.living_room_living_rm_temp_sensor_sonoff_snzb_02dr2_temperature\"}",
-               "instant": true,
-               "refId": "A"
-            }
-         ],
-         "title": "Last reading",
-         "type": "stat"
-      },
-      {
-         "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-         },
-         "fieldConfig": {
-            "defaults": {
-               "color": {
-                  "fixedColor": "orange",
-                  "mode": "fixed"
+                  "mode": "palette-classic"
                },
                "custom": {
-                  "fillOpacity": 10,
-                  "gradientMode": "opacity",
+                  "fillOpacity": 0,
                   "lineWidth": 2,
                   "showPoints": "never",
                   "spanNulls": 900000
@@ -293,19 +373,20 @@
             "x": 0,
             "y": 5
          },
-         "id": 5,
+         "id": 2,
          "options": {
             "legend": {
                "calcs": [
+                  "lastNotNull",
                   "min",
                   "mean",
                   "max"
                ],
-               "displayMode": "list",
+               "displayMode": "table",
                "placement": "bottom"
             },
             "tooltip": {
-               "mode": "single"
+               "mode": "multi"
             }
          },
          "pluginVersion": "v13.0.0",
@@ -315,8 +396,8 @@
                   "type": "prometheus",
                   "uid": "${datasource}"
                },
-               "expr": "hass_sensor_temperature_celsius{entity=\"sensor.living_room_living_rm_temp_sensor_sonoff_snzb_02dr2_temperature\"}",
-               "legendFormat": "Temperature",
+               "expr": "max by (area_name) (hass_sensor_temperature_celsius{entity=~\".*_sonoff_snzb_02dr2_temperature\"} * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "legendFormat": "{{area_name}}",
                "refId": "A"
             }
          ],
@@ -331,12 +412,10 @@
          "fieldConfig": {
             "defaults": {
                "color": {
-                  "fixedColor": "blue",
-                  "mode": "fixed"
+                  "mode": "palette-classic"
                },
                "custom": {
-                  "fillOpacity": 10,
-                  "gradientMode": "opacity",
+                  "fillOpacity": 0,
                   "lineWidth": 2,
                   "showPoints": "never",
                   "spanNulls": 900000
@@ -351,19 +430,20 @@
             "x": 0,
             "y": 14
          },
-         "id": 6,
+         "id": 3,
          "options": {
             "legend": {
                "calcs": [
+                  "lastNotNull",
                   "min",
                   "mean",
                   "max"
                ],
-               "displayMode": "list",
+               "displayMode": "table",
                "placement": "bottom"
             },
             "tooltip": {
-               "mode": "single"
+               "mode": "multi"
             }
          },
          "pluginVersion": "v13.0.0",
@@ -373,8 +453,8 @@
                   "type": "prometheus",
                   "uid": "${datasource}"
                },
-               "expr": "hass_sensor_humidity_percent{entity=\"sensor.living_room_living_rm_temp_sensor_sonoff_snzb_02dr2_humidity\"}",
-               "legendFormat": "Humidity",
+               "expr": "max by (area_name) (hass_sensor_humidity_percent{entity=~\".*_sonoff_snzb_02dr2_humidity\"} * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "legendFormat": "{{area_name}}",
                "refId": "A"
             }
          ],
@@ -389,11 +469,9 @@
          "fieldConfig": {
             "defaults": {
                "color": {
-                  "fixedColor": "green",
-                  "mode": "fixed"
+                  "mode": "palette-classic"
                },
                "custom": {
-                  "fillOpacity": 0,
                   "lineWidth": 2,
                   "showPoints": "never",
                   "spanNulls": true
@@ -409,14 +487,14 @@
             "x": 0,
             "y": 23
          },
-         "id": 7,
+         "id": 4,
          "options": {
             "legend": {
                "displayMode": "list",
                "placement": "bottom"
             },
             "tooltip": {
-               "mode": "single"
+               "mode": "multi"
             }
          },
          "pluginVersion": "v13.0.0",
@@ -426,8 +504,8 @@
                   "type": "prometheus",
                   "uid": "${datasource}"
                },
-               "expr": "hass_sensor_battery_percent{entity=\"sensor.living_room_living_rm_temp_sensor_sonoff_snzb_02dr2_battery\"}",
-               "legendFormat": "Battery",
+               "expr": "max by (area_name) (hass_sensor_battery_percent{entity=~\".*_sonoff_snzb_02dr2_battery\"} * on(entity) group_left(area) hass_entity_info * on(area) group_left(area_name) hass_area_info)",
+               "legendFormat": "{{area_name}}",
                "refId": "A"
             }
          ],
@@ -460,6 +538,6 @@
       "to": "now"
    },
    "timezone": "browser",
-   "title": "Living Room Climate",
+   "title": "Home Climate",
    "uid": "living-room-climate"
 }
