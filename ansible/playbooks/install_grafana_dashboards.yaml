@@ -1,0 +1,47 @@
+---
+- name: Provision Grafana dashboards from the generated JSON
+  hosts: grafana
+  become: true
+  gather_facts: false
+  vars:
+    grafana_dashboards_dir: /var/lib/grafana/dashboards/homelab
+    # Each directory is one Grafana folder; see configs/grafana-dashboards.yaml.
+    grafana_dashboards:
+      - directory: home-assistant
+        file: living-room-climate.json
+      - directory: proxmox
+        file: proxmox-grafana-dashboard.json
+  tasks:
+    - name: Create the dashboard directories
+      ansible.builtin.file:
+        path: "{{ grafana_dashboards_dir }}/{{ item.directory }}"
+        state: directory
+        owner: root
+        group: grafana
+        mode: "0755"
+      loop: "{{ grafana_dashboards }}"
+
+    # Grafana polls these files, so a changed dashboard needs no restart.
+    - name: Copy the generated dashboards
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../../dashboards/{{ item.file }}"
+        dest: "{{ grafana_dashboards_dir }}/{{ item.directory }}/{{ item.file }}"
+        owner: root
+        group: grafana
+        mode: "0644"
+      loop: "{{ grafana_dashboards }}"
+
+    - name: Install the dashboard provider configuration
+      ansible.builtin.copy:
+        src: configs/grafana-dashboards.yaml
+        dest: /etc/grafana/provisioning/dashboards/homelab.yaml
+        owner: root
+        group: grafana
+        mode: "0644"
+      notify: Restart Grafana
+
+  handlers:
+    - name: Restart Grafana
+      ansible.builtin.systemd_service:
+        name: grafana-server
+        state: restarted

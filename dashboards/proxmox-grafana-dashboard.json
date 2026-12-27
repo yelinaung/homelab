@@ -494,7 +494,8 @@
    "refresh": "1m",
    "schemaVersion": 39,
    "tags": [
-      "proxmox"
+      "Proxmox",
+      "ClickHouse"
    ],
    "templating": {
       "list": [
@@ -512,5 +513,6 @@
       "to": "now"
    },
    "timezone": "browser",
-   "title": "Proxmox VE"
+   "title": "Proxmox VE",
+   "uid": "yewcqf7"
 }

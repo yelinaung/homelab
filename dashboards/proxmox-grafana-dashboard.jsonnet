@@ -79,7 +79,8 @@ local uptime(title, attr, alias, metric, x) =
   + grid(table, 6, x, 24);
 
 g.dashboard.new('Proxmox VE')
-+ g.dashboard.withTags(['proxmox'])
++ g.dashboard.withUid('yewcqf7')
++ g.dashboard.withTags(['Proxmox', 'ClickHouse'])
 + g.dashboard.withEditable(true)
 + g.dashboard.withRefresh('1m')
 + g.dashboard.withTimezone('browser')

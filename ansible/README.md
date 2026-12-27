@@ -63,6 +63,25 @@ This is like pytest for Ansible. It:
 - Verifies the results
 - Tears down the environment
 
+## Grafana dashboards
+
+`playbooks/install_grafana_dashboards.yaml` copies the generated JSON from
+`dashboards/` to `grafana`, which loads it through file provisioning. The first
+run, and any change to `playbooks/configs/grafana-dashboards.yaml`, restarts
+Grafana. Later dashboard changes are picked up from disk without a restart.
+
+- Grafana refuses UI edits to these dashboards. Save a copy to experiment, then
+  port the change to the Jsonnet source and run `mise run render-dashboards`.
+- Each dashboard keeps a fixed `uid`. Provisioning replaces the contents of an
+  existing dashboard with that `uid`.
+- To add a dashboard, list it in the playbook. A new Grafana folder also needs a
+  provider in `playbooks/configs/grafana-dashboards.yaml`.
+
+```bash
+PATH="$PWD/.venv/bin:$PATH" PLAYBOOK=install_grafana_dashboards \
+  INVENTORY=linux_hosts mise run playbook
+```
+
 ## Independent alerting with Grafana visibility
 
 `playbooks/install_alerting.yaml` installs vmalert and Prometheus Alertmanager on

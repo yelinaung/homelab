@@ -1,0 +1,22 @@
+---
+# Installed by install_grafana_dashboards.yaml. The folder UIDs are those of the
+# folders that already exist in Grafana.
+apiVersion: 1
+providers:
+  - name: homelab-home-assistant
+    type: file
+    folder: Home Assistant
+    folderUid: home-assistant
+    allowUiUpdates: false
+    # Keep a dashboard in Grafana when its file is removed.
+    disableDeletion: true
+    options:
+      path: /var/lib/grafana/dashboards/homelab/home-assistant
+  - name: homelab-proxmox
+    type: file
+    folder: Proxmox
+    folderUid: df404kwle94aoe
+    allowUiUpdates: false
+    disableDeletion: true
+    options:
+      path: /var/lib/grafana/dashboards/homelab/proxmox
