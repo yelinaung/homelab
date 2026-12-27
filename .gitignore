@@ -23,6 +23,9 @@ crash.*.log
 !proxmox/config.auto.tfvars
 !tailscale/config.auto.tfvars
 
+# Jsonnet libraries installed by jb
+dashboards/vendor/
+
 *.retry
 *.key
 *.pem

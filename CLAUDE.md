@@ -17,7 +17,7 @@ This homelab uses Terraform for Proxmox VMs and containers, Cloudflare DNS, and 
 - **Ansible (`ansible/`)**: Playbooks live in `playbooks/`, local roles in `roles/`, and inventories in `inventory/` (`linux_hosts.yaml`, `desktop.yaml`, `mac.yaml`). Monitoring configuration includes VictoriaMetrics, Vector, and ClickStack.
 - **Packer (`proxmox/packer/`)**: Builds an Ubuntu 24.04 golden template from the base cloud-image template. See `proxmox/README.md` for the image workflow.
 - **CI images**: `runners/github/` builds the GitHub runner; `runners/gitlab/` builds the GitLab job image with Terraform, tflint, mise, SOPS, age, and yq; `.forgejo/ci.Dockerfile` defines the Forgejo CI image.
-- **Dashboards (`dashboards/`)**: Stores Proxmox monitoring dashboard JSON.
+- **Dashboards (`dashboards/`)**: Grafana dashboards are written in Grafonnet (`*.jsonnet`). Edit the source, run `mise run render-dashboards`, and commit the source with its generated `.json`; CI fails when they differ. `proxmox-dashboard.json` is a hand-maintained ClickStack dashboard with no Jsonnet source.
 
 ## Tooling and Configuration
 

@@ -9,6 +9,9 @@ tflint = "0.66.0"
 sops = "3.13.3"
 age = "1.4.0"
 yq = "4.54.3"
+# Used to render dashboards/*.jsonnet to JSON.
+go-jsonnet = "0.22.0"
+jsonnet-bundler = "0.6.1"
 
 [tasks.help]
 description = "List available mise tasks"
@@ -189,6 +192,17 @@ cd tailscale && terraform state rm "$module"
 [tasks.ls-state-tailscale]
 description = "List resources in tailscale terraform state"
 run = "cd tailscale && terraform state list"
+
+[tasks.render-dashboards]
+description = "Render dashboards/*.jsonnet to the committed Grafana JSON"
+run = '''
+set -e
+cd dashboards
+jb install
+for src in *.jsonnet; do
+  jsonnet -J vendor -o "${src%.jsonnet}.json" "$src"
+done
+'''
 
 [tasks.push-all]
 description = "Rebase from github and push the current branch to every configured remote"

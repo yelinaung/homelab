@@ -47,3 +47,30 @@ jobs:
 
       - name: Run TFLint
         run: tflint -f compact --recursive
+
+  dashboards:
+    runs-on: [self-hosted, Linux, X64, playground-ubuntu]
+    env:
+      # Install only the tools this job needs, not everything in mise.toml.
+      MISE_TASK_RUN_AUTO_INSTALL: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - name: Install mise
+        run: |
+          curl -fsSL https://mise.run -o "$RUNNER_TEMP/install-mise.sh"
+          sh "$RUNNER_TEMP/install-mise.sh"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install Jsonnet tools
+        run: mise install go-jsonnet jsonnet-bundler
+      - name: Render dashboards
+        run: mise run render-dashboards
+      - name: Check for drift in generated JSON and lockfile
+        run: |
+          if [ -n "$(git status --porcelain -- dashboards)" ]; then
+            echo "Run 'mise run render-dashboards' and commit the result." >&2
+            git status --short -- dashboards
+            git diff -- dashboards
+            exit 1
+          fi
