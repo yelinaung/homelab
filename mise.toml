@@ -8,7 +8,7 @@ tflint = "0.66.0"
 # Pinned to match the versions baked into runners/gitlab/Dockerfile.
 sops = "3.13.3"
 age = "1.4.0"
-yq = "4.54.3"
+yq = "4.55.1"
 # Used to render dashboards/*.jsonnet to JSON.
 go-jsonnet = "0.22.0"
 jsonnet-bundler = "0.6.1"
