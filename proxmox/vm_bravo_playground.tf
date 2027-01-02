@@ -4,7 +4,7 @@ module "bravo_ubuntu" {
   name                 = "bravo-ubuntu-server-22.04"
   node_name            = "homelab3"
   vm_id                = 101
-  memory_dedicated     = 16384
+  memory_dedicated     = 22888
   disk_size            = 350
   vm_disk_datastore_id = "local-lvm"
   iso_path             = "iso/ubuntu-22.04.3-live-server-amd64.iso"
