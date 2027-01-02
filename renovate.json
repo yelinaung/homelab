@@ -6,6 +6,14 @@
   "minimumReleaseAge": "14 days",
   "packageRules": [
     {
+      "description": "Auto-merge non-major updates once required checks pass.",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "matchFileNames": ["!runners/github/Dockerfile"],
+      "automerge": true,
+      "platformAutomerge": true,
+      "automergeStrategy": "rebase"
+    },
+    {
       "matchDatasources": [
         "docker"
       ],
